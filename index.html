@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>呆瓜1号定理｜胡呆瓜提出的整数幂个位数规律</title>
+<meta name="description" content="呆瓜1号定理：正整数幂 x^y 的个位数只由底数 x 的个位数和指数 y 除以4的余数决定。包含准确表述、证明、实例及原始猜想的修正。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://huwenhua-github.github.io/daigua-1-theorem/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="呆瓜1号定理｜整数幂个位数规律">
+<meta property="og:description" content="一个关于正整数幂个位数的简单规律及其证明。">
+<meta property="og:url" content="https://huwenhua-github.github.io/daigua-1-theorem/">
+<meta name="author" content="胡呆瓜">
+<style>
+:root{color-scheme:light;--ink:#202938;--muted:#5c6878;--blue:#2457a7;--line:#e3e8ef;--paper:#fff;--bg:#f4f6f9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 system-ui,-apple-system,"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif}
+main{max-width:850px;margin:42px auto;padding:0 20px}.article{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(24px,5vw,54px);box-shadow:0 8px 28px #1d2b3d0a}
+h1{font-size:clamp(2rem,5vw,2.7rem);line-height:1.25;margin:0 0 12px;letter-spacing:-.03em}h2{font-size:1.35rem;margin:2.2em 0 .7em;padding-bottom:.35em;border-bottom:1px solid var(--line)}
+.lead{font-size:1.1rem;color:var(--muted);margin:0 0 2em}.tag{display:inline-block;background:#edf3ff;color:var(--blue);padding:3px 10px;border-radius:999px;font-size:.82rem;margin-bottom:16px}
+.math{background:#f6f8fb;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:18px 0;overflow-x:auto;font-family:Georgia,"Times New Roman",serif;font-size:1.13rem;text-align:center}
+.note{border-left:4px solid var(--blue);padding:10px 16px;background:#f5f8ff;margin:18px 0}
+table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:center}th{background:#f6f8fb}
+small,.muted{color:var(--muted)}a{color:var(--blue)}footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+@media(max-width:600px){main{margin:12px auto;padding:0 10px}.article{padding:24px 18px;border-radius:12px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"呆瓜1号定理：整数幂个位数规律","description":"正整数幂的个位数由底数个位数和指数模4的余数决定。","author":{"@type":"Person","name":"胡呆瓜"},"inLanguage":"zh-CN","mainEntityOfPage":"https://huwenhua-github.github.io/daigua-1-theorem/"}
+</script>
+</head>
+<body><main><article class="article">
+<span class="tag">数论 · 模运算 · 个人命名</span>
+<h1>呆瓜1号定理</h1>
+<p class="lead">关于正整数幂个位数的一个简单规律</p>
+<p>“呆瓜1号定理”是胡呆瓜为一个整数幂个位数规律所起的名字。它讨论的问题很简单：计算一个很大的正整数幂时，能否只通过底数个位数和指数的某种余数，确定结果的个位数？</p>
+
+<h2>一、定理表述</h2>
+<p>设 <i>x</i>、<i>y</i> 为任意正整数，令 <i>m</i> 为 <i>x</i> 除以 10 的余数，即底数 <i>x</i> 的个位数字。则 <i>x</i><sup>y</sup> 的个位数，只由 <i>m</i> 和 <i>y</i> 除以 4 的余数决定。</p>
+<div class="math">
+若 y ≡ r (mod 4)，则 x<sup>y</sup> ≡ m<sup>r</sup> (mod 10)，r = 1, 2, 3。<br>
+若 y ≡ 0 (mod 4)，则 x<sup>y</sup> ≡ m<sup>4</sup> (mod 10)。
+</div>
+<p>这里所有同余式的模数均为 10。换句话说，先把底数缩减为个位数，再把指数对 4 取余；若余数为 0，就用 4 作为代表指数。最后计算这个小幂的个位数即可。</p>
+
+<h2>二、证明</h2>
+<p>因为 <i>x</i> ≡ <i>m</i> (mod 10)，所以对任意正整数 <i>y</i>，有：</p>
+<div class="math">x<sup>y</sup> ≡ m<sup>y</sup> (mod 10)。</div>
+<p>接下来只需考察个位数字 <i>m</i> 的幂。对任意个位数字 0 至 9，其幂的个位数字序列都具有不超过 4 的周期。也就是说：</p>
+<div class="math">m<sup>y+4</sup> ≡ m<sup>y</sup> (mod 10)，y ≥ 1。</div>
+<p>因此，指数每增加 4，幂的个位数就重复一次。故 <i>m</i><sup>y</sup> 的个位数由 <i>y</i> 除以 4 的余数确定；余数为 0 时取指数 4。结合前式，定理得证。</p>
+
+<h2>三、几个例子</h2>
+<table><thead><tr><th>原式</th><th>底数个位数</th><th>指数除以4的余数</th><th>结果个位数</th></tr></thead><tbody>
+<tr><td>2<sup>13</sup></td><td>2</td><td>1</td><td>2</td></tr>
+<tr><td>3<sup>18</sup></td><td>3</td><td>2</td><td>9</td></tr>
+<tr><td>7<sup>23</sup></td><td>7</td><td>3</td><td>3</td></tr>
+<tr><td>8<sup>28</sup></td><td>8</td><td>0（取4）</td><td>6</td></tr>
+</tbody></table>
+<p>例如，求 3<sup>18</sup> 的个位数：18 除以 4 余 2，因此只需计算 3<sup>2</sup> = 9，个位数就是 9。</p>
+
+<h2>四、对最初猜想的修正</h2>
+<p>最初曾尝试猜想：<i>x</i><sup>y</sup> 的个位数，是否等于“底数个位数的、指数个位数次幂”的个位数？这个说法并不总成立。</p>
+<div class="note"><strong>反例：</strong>取 <i>x</i> = 2、<i>y</i> = 13。<br>
+2<sup>13</sup> = 8192，个位数是 2；但指数 13 的个位数是 3，而 2<sup>3</sup> = 8，个位数是 8。两者不同。</div>
+<p>因此，指数个位数不能替代指数本身的周期信息。正确的做法是对指数取模 4，而不是取个位数。</p>
+
+<h2>五、名称与数学定位</h2>
+<p>“呆瓜1号定理”是胡呆瓜对上述规律的个人命名。这里的“定理”是便于称呼和讨论的名称，并不意味着它是数学界新近发现或公认命名的定理。</p>
+<p>从标准数学角度看，这一结论是模 10 运算与个位数字幂的周期性的直接推论。它的价值在于用一个简洁的规则，帮助理解和快速判断整数幂的个位数。</p>
+<footer>页面由 GitHub Pages 托管。欢迎引用或讨论；引用时请注明本页面及其个人命名背景。<br><small>关键词：呆瓜1号定理、胡呆瓜、整数幂个位数、个位数规律、模4、模10、同余。</small></footer>
+</article></main></body></html>
