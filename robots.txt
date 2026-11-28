@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://huwenhua-github.github.io/daigua-1-theorem/sitemap.xml
+Sitemap: https://huwenhua-github.github.io/daigua-1-theorem/sitemap.txt
